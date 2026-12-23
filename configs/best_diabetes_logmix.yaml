@@ -1,0 +1,7 @@
+arm: logmix
+head_init_mult: 2.954255672943469
+lr: 0.006495795449528592
+median_val_nrmse: 1.420155425866445
+task: diabetes
+val_nrmse: 1.187713583310445
+weight_decay: 0.0016126067193334515

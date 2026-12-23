@@ -1,0 +1,16 @@
+{
+ "task": "diabetes",
+ "arm": "mlp",
+ "seed": 2,
+ "data_seed": 102,
+ "cfg": {
+  "lr": 0.0015586018330467917,
+  "weight_decay": 0.0004272707278115096,
+  "head_init_mult": 1.7628181297290664
+ },
+ "val_nrmse": 1.2684129476547241,
+ "test_nrmse": 1.2313523292541504,
+ "train_seconds": 10.475185210998461,
+ "diverged": false,
+ "params": 4929
+}

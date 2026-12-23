@@ -1,0 +1,366 @@
+{
+ "margin_ratio": 1.1,
+ "families": {
+  "primary: log-domain first layer": [
+   {
+    "ratio": 0.9987613404258062,
+    "ratio_ci95": [
+     0.976365209830979,
+     1.0216711995523038
+    ],
+    "cohens_d": -0.051575311203960944,
+    "p_raw": 0.9095416461315429,
+    "p_tost": 5.3623534042583914e-08,
+    "equivalent": true,
+    "beyond_margin": false,
+    "task": "california",
+    "median_treatment": 0.4547691345214844,
+    "median_baseline": 0.45905816555023193,
+    "params_treatment": 4817,
+    "params_baseline": 4801,
+    "sec_treatment": 9.285040130800008,
+    "sec_baseline": 7.780254809100188,
+    "diverged": 0,
+    "p_holm": 0.9095416461315429,
+    "verdict": "equivalent"
+   },
+   {
+    "ratio": 1.3513799289066908,
+    "ratio_ci95": [
+     1.1600093702033947,
+     1.5743215177060543
+    ],
+    "cohens_d": 1.9510373225799575,
+    "p_raw": 0.0012451937565998968,
+    "p_tost": 0.9934950040964132,
+    "equivalent": false,
+    "beyond_margin": true,
+    "task": "diabetes",
+    "median_treatment": 1.604442536830902,
+    "median_baseline": 1.2078728675842285,
+    "params_treatment": 4949,
+    "params_baseline": 4929,
+    "sec_treatment": 18.851323366399992,
+    "sec_baseline": 10.468926329699935,
+    "diverged": 0,
+    "p_holm": 0.0037355812697996904,
+    "verdict": "mlp better"
+   },
+   {
+    "ratio": 0.6218534686017335,
+    "ratio_ci95": [
+     0.5589466884714636,
+     0.6918401063784991
+    ],
+    "cohens_d": -4.199983086890414,
+    "p_raw": 3.5683154973430974e-08,
+    "p_tost": 0.9999995941038841,
+    "equivalent": false,
+    "beyond_margin": true,
+    "task": "gauss",
+    "median_treatment": 0.011128746438771486,
+    "median_baseline": 0.017808418720960617,
+    "params_treatment": 4421,
+    "params_baseline": 4417,
+    "sec_treatment": 17.068015004700282,
+    "sec_baseline": 8.030884341699856,
+    "diverged": 0,
+    "p_holm": 2.1409892984058583e-07,
+    "verdict": "treatment better"
+   },
+   {
+    "ratio": 0.5231592246493983,
+    "ratio_ci95": [
+     0.4212775169888931,
+     0.6496799931124156
+    ],
+    "cohens_d": -2.84309625983415,
+    "p_raw": 1.1007326752445801e-05,
+    "p_tost": 0.9999685406897733,
+    "equivalent": false,
+    "beyond_margin": true,
+    "task": "relmom",
+    "median_treatment": 0.006391477771103382,
+    "median_baseline": 0.011126499623060226,
+    "params_treatment": 4421,
+    "params_baseline": 4417,
+    "sec_treatment": 17.25025085169982,
+    "sec_baseline": 7.988456739900175,
+    "diverged": 0,
+    "p_holm": 5.503663376222901e-05,
+    "verdict": "treatment better"
+   },
+   {
+    "ratio": 0.7822969909250372,
+    "ratio_ci95": [
+     0.6492738670521957,
+     0.9425738706978785
+    ],
+    "cohens_d": -1.2468928984780983,
+    "p_raw": 0.012977309491151227,
+    "p_tost": 0.9464987039004947,
+    "equivalent": false,
+    "beyond_margin": true,
+    "task": "coulomb",
+    "median_treatment": 0.006078039295971394,
+    "median_baseline": 0.008162996731698513,
+    "params_treatment": 4487,
+    "params_baseline": 4481,
+    "sec_treatment": 17.212618751000083,
+    "sec_baseline": 7.8942382524002825,
+    "diverged": 0,
+    "p_holm": 0.025954618982302453,
+    "verdict": "treatment better"
+   },
+   {
+    "ratio": 0.625948670036423,
+    "ratio_ci95": [
+     0.5084223244626918,
+     0.7706422764469266
+    ],
+    "cohens_d": -2.1184736105237314,
+    "p_raw": 0.00016962617832925165,
+    "p_tost": 0.999291782293331,
+    "equivalent": false,
+    "beyond_margin": true,
+    "task": "planck",
+    "median_treatment": 0.003004710888490081,
+    "median_baseline": 0.004637135425582528,
+    "params_treatment": 4421,
+    "params_baseline": 4417,
+    "sec_treatment": 16.939408180699683,
+    "sec_baseline": 8.116604315399854,
+    "diverged": 0,
+    "p_holm": 0.0006785047133170066,
+    "verdict": "treatment better"
+   }
+  ],
+  "secondary: mixed dense + log-domain first layer": [
+   {
+    "ratio": 1.001433000086859,
+    "ratio_ci95": [
+     0.9808456789200861,
+     1.022452435909314
+    ],
+    "cohens_d": 0.06482730926751336,
+    "p_raw": 0.8863740508296981,
+    "p_tost": 1.0845894450365406e-08,
+    "equivalent": true,
+    "beyond_margin": false,
+    "task": "california",
+    "median_treatment": 0.45447108149528503,
+    "median_baseline": 0.45905816555023193,
+    "params_treatment": 4817,
+    "params_baseline": 4801,
+    "sec_treatment": 13.996989043600115,
+    "sec_baseline": 7.780254809100188,
+    "diverged": 0,
+    "p_holm": 0.8863740508296981,
+    "verdict": "equivalent"
+   },
+   {
+    "ratio": 1.3607079756723173,
+    "ratio_ci95": [
+     0.99003708704324,
+     1.8701584206182267
+    ],
+    "cohens_d": 0.9742389210081162,
+    "p_raw": 0.05621543071876331,
+    "p_tost": 0.9172531821229081,
+    "equivalent": false,
+    "beyond_margin": true,
+    "task": "diabetes",
+    "median_treatment": 1.3724635243415833,
+    "median_baseline": 1.2078728675842285,
+    "params_treatment": 4949,
+    "params_baseline": 4929,
+    "sec_treatment": 21.484326379299453,
+    "sec_baseline": 10.468926329699935,
+    "diverged": 0,
+    "p_holm": 0.11243086143752662,
+    "verdict": "inconclusive"
+   },
+   {
+    "ratio": 0.46180598259927574,
+    "ratio_ci95": [
+     0.38478623152193203,
+     0.5542421949999708
+    ],
+    "cohens_d": -4.071767674884732,
+    "p_raw": 3.627554782994286e-07,
+    "p_tost": 0.999999163056027,
+    "equivalent": false,
+    "beyond_margin": true,
+    "task": "gauss",
+    "median_treatment": 0.008864001370966434,
+    "median_baseline": 0.017808418720960617,
+    "params_treatment": 4421,
+    "params_baseline": 4417,
+    "sec_treatment": 13.824809362500309,
+    "sec_baseline": 8.030884341699856,
+    "diverged": 0,
+    "p_holm": 1.0882664348982859e-06,
+    "verdict": "treatment better"
+   },
+   {
+    "ratio": 0.31648608910489157,
+    "ratio_ci95": [
+     0.2687820492740879,
+     0.3726567487204797
+    ],
+    "cohens_d": -6.616589148349288,
+    "p_raw": 1.643435605397536e-11,
+    "p_tost": 0.9999999999655377,
+    "equivalent": false,
+    "beyond_margin": true,
+    "task": "relmom",
+    "median_treatment": 0.003610787563957274,
+    "median_baseline": 0.011126499623060226,
+    "params_treatment": 4421,
+    "params_baseline": 4417,
+    "sec_treatment": 14.218730304100244,
+    "sec_baseline": 7.988456739900175,
+    "diverged": 0,
+    "p_holm": 9.860613632385216e-11,
+    "verdict": "treatment better"
+   },
+   {
+    "ratio": 0.4545937145867073,
+    "ratio_ci95": [
+     0.3956421474773229,
+     0.5223291973805333
+    ],
+    "cohens_d": -5.350241077725141,
+    "p_raw": 9.042943473999581e-10,
+    "p_tost": 0.9999999967738962,
+    "equivalent": false,
+    "beyond_margin": true,
+    "task": "coulomb",
+    "median_treatment": 0.003591504762880504,
+    "median_baseline": 0.008162996731698513,
+    "params_treatment": 4487,
+    "params_baseline": 4481,
+    "sec_treatment": 14.01053893990047,
+    "sec_baseline": 7.8942382524002825,
+    "diverged": 0,
+    "p_holm": 4.52147173699979e-09,
+    "verdict": "treatment better"
+   },
+   {
+    "ratio": 0.45515947099607074,
+    "ratio_ci95": [
+     0.3863112875093043,
+     0.53627773957403
+    ],
+    "cohens_d": -4.584073701232258,
+    "p_raw": 4.4806824075814626e-08,
+    "p_tost": 0.9999998836168429,
+    "equivalent": false,
+    "beyond_margin": true,
+    "task": "planck",
+    "median_treatment": 0.0022099061170592904,
+    "median_baseline": 0.004637135425582528,
+    "params_treatment": 4421,
+    "params_baseline": 4417,
+    "sec_treatment": 13.842643846699866,
+    "sec_baseline": 8.116604315399854,
+    "diverged": 0,
+    "p_holm": 1.792272963032585e-07,
+    "verdict": "treatment better"
+   }
+  ]
+ },
+ "arms": {},
+ "tuning": {
+  "california_logmix": {
+   "best_val": 0.45227904121081036,
+   "median_val": 0.46349287033081055,
+   "trials": 12
+  },
+  "california_logmul": {
+   "best_val": 0.45742736260096234,
+   "median_val": 0.46449061731497443,
+   "trials": 12
+  },
+  "california_mlp": {
+   "best_val": 0.457013080517451,
+   "median_val": 0.4664577394723892,
+   "trials": 12
+  },
+  "coulomb_logmix": {
+   "best_val": 0.004017707969372471,
+   "median_val": 0.01085768616758287,
+   "trials": 12
+  },
+  "coulomb_logmul": {
+   "best_val": 0.007314469665288925,
+   "median_val": 0.014740561755994955,
+   "trials": 12
+  },
+  "coulomb_mlp": {
+   "best_val": 0.009493989559511343,
+   "median_val": 0.014609814466287693,
+   "trials": 12
+  },
+  "diabetes_logmix": {
+   "best_val": 1.187713583310445,
+   "median_val": 1.420155425866445,
+   "trials": 12
+  },
+  "diabetes_logmul": {
+   "best_val": 1.2587335109710693,
+   "median_val": 1.4260114232699075,
+   "trials": 12
+  },
+  "diabetes_mlp": {
+   "best_val": 1.3301583131154378,
+   "median_val": 1.4481871128082275,
+   "trials": 12
+  },
+  "gauss_logmix": {
+   "best_val": 0.007643695610264937,
+   "median_val": 0.01424624662225445,
+   "trials": 12
+  },
+  "gauss_logmul": {
+   "best_val": 0.009256290271878242,
+   "median_val": 0.05908052312831084,
+   "trials": 12
+  },
+  "gauss_mlp": {
+   "best_val": 0.0168239027261734,
+   "median_val": 0.029639046639204025,
+   "trials": 12
+  },
+  "planck_logmix": {
+   "best_val": 0.0019902691322689257,
+   "median_val": 0.003991412930190563,
+   "trials": 12
+  },
+  "planck_logmul": {
+   "best_val": 0.003463847174619635,
+   "median_val": 0.005602018131564061,
+   "trials": 12
+  },
+  "planck_mlp": {
+   "best_val": 0.005521448949972789,
+   "median_val": 0.011499329780538876,
+   "trials": 12
+  },
+  "relmom_logmix": {
+   "best_val": 0.0027833591836194196,
+   "median_val": 0.007340782321989536,
+   "trials": 12
+  },
+  "relmom_logmul": {
+   "best_val": 0.005055234922717015,
+   "median_val": 0.011470113570491474,
+   "trials": 12
+  },
+  "relmom_mlp": {
+   "best_val": 0.00842271295065681,
+   "median_val": 0.018758359675606094,
+   "trials": 12
+  }
+ }
+}

@@ -1,0 +1,7 @@
+arm: logmix
+head_init_mult: 1.5253484070325707
+lr: 0.014824559079347512
+median_val_nrmse: 0.003991412930190563
+task: planck
+val_nrmse: 0.0019902691322689257
+weight_decay: 1.2989895974643151e-06

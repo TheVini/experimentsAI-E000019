@@ -1,0 +1,160 @@
+id: E000019-r2
+title: Logarithmic-domain multiplicative layers vs dense layers on regression tasks (revised version r2)
+slug: log-domain-layers
+status: concluded
+derived_from: E000019
+techniques:
+- product units
+- log-domain layers
+- multiplicative neurons
+references:
+- title: Leveraging Product as an Activation Function in Deep Networks (arXiv:1810.08578)
+  url: https://arxiv.org/abs/1810.08578
+  reason: product units
+- title: Li et al. (arXiv:2505.04397)
+  url: https://arxiv.org/abs/2505.04397
+  reason: product units in shallow networks
+- title: 'PU-UNet: Stable Multiplicative Interactions (arXiv:2606.20035)'
+  url: https://www.alphaxiv.org/abs/2606.20035
+  reason: stabilized product units
+- title: Durbin and Rumelhart. Product Units (1989)
+  url: https://doi.org/10.1162/neco.1989.1.1.133
+  reason: origin of product units
+fields:
+- neural network architecture
+- scientific regression
+hypothesis:
+  h1: 'Version 1 holds under a stricter protocol: a log-domain first layer (`logmul`, and `logmix`) changes test nRMSE by
+    at least 10% against the parameter-matched MLP on each task (v1: 0.38-0.68x on the multiplicative formulas, equivalent
+    on California, worse on Diabetes).'
+  h0: A ratio outside [0.909, 1.10] is rejected only if TOST at alpha 0.05 shows equivalence; otherwise inconclusive.
+  preregistered_on: '2026-12-23'
+  preregistered_commit: 72b78f2
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- product units
+- log-domain layers
+- multiplicative neurons
+- negative results
+- reproducibility
+revision_of:
+  experiment: E000019
+  reason: Three of four formulas are favorable by construction, one split per task, and no gain on real data; seeds vary only
+    the initialization.
+pros:
+- 'Replicates v1: a log-domain first layer lowers nRMSE by 22-48% on four closed-form multiplicative tasks (ratios 0.52-0.78,
+  Holm p <= 0.026)'
+- The mixed dense + log-domain layer is even better on the formulas (ratios 0.32-0.46)
+- Holds on new data for every seed and independent tuning draws, with +20 parameters only
+cons:
+- No gain on California Housing (ratio 1.00) and 35% worse on the small Diabetes set (1.35; the mixed layer inconclusive,
+  1.36)
+- About 1.7-2.2 times slower per run in eager PyTorch (17 s vs 8 s on the formulas, GPU shared with other jobs)
+- Formula tasks are favourable to a product unit by construction; the gain does not show a general benefit
+potential_benefits: Confirms a better inductive bias for scientific regression with multiplicative structure, at the cost
+  of speed and with no benefit on generic tabular data
+conclusion: 'With independent tuning draws, three tuning seeds and new data for every final seed (six regression tasks, networks
+  of about 4.5k parameters, full-batch AdamW, 1 500 steps), version 1 is replicated: 6 of 6 verdicts of the primary family
+  agree. A log-domain first layer (`logmul`) lowers test nRMSE by 22-48% on the four closed-form multiplicative formulas (ratios
+  0.52-0.78), is equivalent to the MLP on California Housing (1.00) and is 35% worse on Diabetes (1.35); the mixed dense +
+  log-domain layer (`logmix`) is stronger on the formulas (0.32-0.46)'
+abstract: 'Version 1 found that replacing the first hidden layer of a small MLP by log-domain multiplicative units lowers
+  test nRMSE on four closed-form physics regressions, with no gain on California Housing and a loss on Diabetes. We repeat
+  it with independent tuning draws per arm, three tuning seeds and new data (new formula samples, new splits of the real datasets)
+  for each of 10 final seeds. All six primary verdicts agree with version 1: `logmul` / MLP ratios of 0.62 (gauss), 0.52 (relmom),
+  0.78 (coulomb) and 0.63 (planck), 1.00 on California Housing and 1.35 on Diabetes; the mixed layer reaches 0.32-0.46 on
+  the formulas. Version 1 is replicated.'
+concluded_on: '2026-12-23'
+findings:
+- id: F-087
+  kind: positive
+  statement: 'With independent tuning draws, 3 tuning seeds and new data for every final seed, replacing the first hidden
+    layer of a 64-64 MLP by 64 log-domain multiplicative units (+20 parameters at most) lowers test nRMSE on four closed-form
+    multiplicative regressions: ratio 0.62 (gauss, CI [0.56, 0.69]), 0.52 (relmom [0.42, 0.65]), 0.78 (coulomb [0.65, 0.94],
+    Holm p = 0.026) and 0.63 (planck [0.51, 0.77]); 10 seeds; replicates F-048.'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-048
+- id: F-088
+  kind: 'null'
+  statement: The log-domain first layer is equivalent to the MLP on California Housing (ratio 1.00 [0.98, 1.02], TOST p <
+    0.0001) and worse on Diabetes (1.35 [1.16, 1.57], Holm p = 0.0037); the mixed layer is equivalent on California (1.00)
+    and inconclusive on Diabetes (1.36 [0.99, 1.87], Holm p = 0.11); replicates F-049, except that the mixed layer's Diabetes
+    loss is no longer shown.
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-049
+- id: F-089
+  kind: positive
+  statement: The mixed dense + log-domain layer (`logmix`) is the stronger of the two on the four formulas under the stricter
+    protocol (ratios 0.46 gauss, 0.32 relmom, 0.45 coulomb, 0.46 planck, all Holm p < 0.0001), against 0.62, 0.52, 0.78 and
+    0.63 for the pure log-domain layer.
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-23'
+    N: 1.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 2.5
+    justification:
+      N: 'Product units and log-domain multiplicative layers are an active line: product-unit residual networks for scientific
+        regression (arXiv:2606.06861) and neural multiplication units (Madsen and Johansen 2020, arXiv:2001.05016) already
+        study multiplicative inductive biases; the searches of 2026-12-23 (snippet-level) found no replication with new data
+        per seed and independent tuning, absence not proven. This is also a revision of our own E000019.'
+      E: 10 seeds per arm and task, each on new data, 12 independent trials with 3 tuning seeds, two families of 6 comparisons
+        with Holm and TOST. Four formula tasks show large effects (ratios 0.52-0.78, CIs below 1) and the verdicts match v1
+        on 6 of 6 tasks, but the formulas are favourable to a product unit by construction, the two real datasets show no
+        gain, and the tasks are small regressions with one architecture.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 72b78f2), formulas generated from seeds,
+        California Housing from scikit-learn, about 3.3 h on one consumer GPU shared with other jobs; not run from a clean
+        clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept.'
+      A: Guidance limited to regression problems known to be multiplicative; no benefit on generic tabular data, and the layer
+        is slower.
+      C: Product-unit networks have a 2026 revival for scientific regression (arXiv:2606.06861), but multiplicative layers
+        remain a niche topic.
+    search_queries:
+    - product unit neural network log-domain multiplicative layer regression closed-form formulas versus MLP
+    - neural arithmetic logic unit multiplication product units scientific regression benchmark
+  last_commit:
+    date: '2026-12-23'
+    N: 1.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 2.5
+    justification:
+      N: 'Product units and log-domain multiplicative layers are an active line: product-unit residual networks for scientific
+        regression (arXiv:2606.06861) and neural multiplication units (Madsen and Johansen 2020, arXiv:2001.05016) already
+        study multiplicative inductive biases; the searches of 2026-12-23 (snippet-level) found no replication with new data
+        per seed and independent tuning, absence not proven. This is also a revision of our own E000019.'
+      E: 10 seeds per arm and task, each on new data, 12 independent trials with 3 tuning seeds, two families of 6 comparisons
+        with Holm and TOST. Four formula tasks show large effects (ratios 0.52-0.78, CIs below 1) and the verdicts match v1
+        on 6 of 6 tasks, but the formulas are favourable to a product unit by construction, the two real datasets show no
+        gain, and the tasks are small regressions with one architecture.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 72b78f2), formulas generated from seeds,
+        California Housing from scikit-learn, about 3.3 h on one consumer GPU shared with other jobs; not run from a clean
+        clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept.'
+      A: Guidance limited to regression problems known to be multiplicative; no benefit on generic tabular data, and the layer
+        is slower.
+      C: Product-unit networks have a 2026 revival for scientific regression (arXiv:2606.06861), but multiplicative layers
+        remain a niche topic.
+    search_queries:
+    - product unit neural network log-domain multiplicative layer regression closed-form formulas versus MLP
+    - neural arithmetic logic unit multiplication product units scientific regression benchmark

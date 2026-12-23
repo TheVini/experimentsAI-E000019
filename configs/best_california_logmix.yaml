@@ -1,0 +1,7 @@
+arm: logmix
+head_init_mult: 0.23137857325146258
+lr: 0.005632315559507845
+median_val_nrmse: 0.46349287033081055
+task: california
+val_nrmse: 0.45227904121081036
+weight_decay: 0.0023414057720847034

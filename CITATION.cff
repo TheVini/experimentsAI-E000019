@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000019-r2: Logarithmic-domain multiplicative layers vs dense layers on regression tasks (revised version r2)"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-23"
+license: CC-BY-4.0
+# PLACEHOLDER: add `repository-code:` and `doi:` once the public repository and a Zenodo record exist.
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Version 1 found that replacing the first hidden layer of a small MLP by log-domain multiplicative units lowers test nRMSE on four closed-form physics regressions, with no gain on California Housing and a loss on Diabetes. We repeat it with independent tuning draws per arm, three tuning seeds and new data (new formula samples, new splits of the real datasets) for each of 10 final seeds. All six primary verdicts agree with version 1: `logmul` / MLP ratios of 0.62 (gauss), 0.52 (relmom), 0.78 (coulomb) and 0.63 (planck), 1.00 on California Housing and 1.35 on Diabetes; the mixed layer reaches 0.32-0.46 on the formulas. Version 1 is replicated."
+keywords:
+  - "product units"
+  - "log-domain layers"
+  - "multiplicative neurons"
+  - "negative results"
+  - "reproducibility"

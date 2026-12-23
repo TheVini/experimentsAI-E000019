@@ -1,0 +1,16 @@
+{
+ "task": "coulomb",
+ "arm": "logmul",
+ "seed": 4,
+ "data_seed": 104,
+ "cfg": {
+  "lr": 0.015477904039696561,
+  "weight_decay": 5.579804338093854e-06,
+  "head_init_mult": 0.39020152999425756
+ },
+ "val_nrmse": 0.0062462203204631805,
+ "test_nrmse": 0.006608736235648394,
+ "train_seconds": 16.899373268001,
+ "diverged": false,
+ "params": 4487
+}

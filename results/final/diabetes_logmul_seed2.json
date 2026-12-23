@@ -1,0 +1,16 @@
+{
+ "task": "diabetes",
+ "arm": "logmul",
+ "seed": 2,
+ "data_seed": 102,
+ "cfg": {
+  "lr": 0.0010349932413447006,
+  "weight_decay": 0.00037195346554677247,
+  "head_init_mult": 1.746821468875475
+ },
+ "val_nrmse": 1.3104312419891357,
+ "test_nrmse": 1.4210891723632812,
+ "train_seconds": 18.876869659001386,
+ "diverged": false,
+ "params": 4949
+}

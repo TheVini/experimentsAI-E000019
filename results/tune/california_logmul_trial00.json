@@ -1,0 +1,20 @@
+{
+ "task": "california",
+ "arm": "logmul",
+ "trial": 0,
+ "cfg": {
+  "lr": 0.0024563465448542887,
+  "weight_decay": 1.483085249081107e-06,
+  "head_init_mult": 0.4512108010034473
+ },
+ "val_nrmse": 0.4622748792171478,
+ "val_nrmse_by_seed": [
+  0.46235746145248413,
+  0.4632105529308319,
+  0.46125662326812744
+ ],
+ "test_nrmse": 0.4632641176382701,
+ "train_seconds": 32.3827971369999,
+ "diverged": false,
+ "params": 4817
+}

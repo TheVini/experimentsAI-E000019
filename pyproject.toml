@@ -1,0 +1,17 @@
+[project]
+name = "e019-log-domain-layers"
+version = "0.1.0"
+description = "ExperimentsAI E000019: logarithmic-domain multiplicative layers vs dense layers on regression tasks"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

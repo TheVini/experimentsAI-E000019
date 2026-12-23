@@ -1,0 +1,7 @@
+arm: logmix
+head_init_mult: 0.6339192160329636
+lr: 0.025806725148956423
+median_val_nrmse: 0.01085768616758287
+task: coulomb
+val_nrmse: 0.004017707969372471
+weight_decay: 0.0001582274960191781

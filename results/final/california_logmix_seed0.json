@@ -1,0 +1,16 @@
+{
+ "task": "california",
+ "arm": "logmix",
+ "seed": 0,
+ "data_seed": 100,
+ "cfg": {
+  "lr": 0.005632315559507845,
+  "weight_decay": 0.0023414057720847034,
+  "head_init_mult": 0.23137857325146258
+ },
+ "val_nrmse": 0.4467390179634094,
+ "test_nrmse": 0.4548102915287018,
+ "train_seconds": 14.13603743800013,
+ "diverged": false,
+ "params": 4817
+}

@@ -1,0 +1,21 @@
+{
+  "title": "E000019-r2: Logarithmic-domain multiplicative layers vs dense layers on regression tasks (revised version r2)",
+  "upload_type": "dataset",
+  "description": "Version 1 found that replacing the first hidden layer of a small MLP by log-domain multiplicative units lowers test nRMSE on four closed-form physics regressions, with no gain on California Housing and a loss on Diabetes. We repeat it with independent tuning draws per arm, three tuning seeds and new data (new formula samples, new splits of the real datasets) for each of 10 final seeds. All six primary verdicts agree with version 1: `logmul` / MLP ratios of 0.62 (gauss), 0.52 (relmom), 0.78 (coulomb) and 0.63 (planck), 1.00 on California Housing and 1.35 on Diabetes; the mixed layer reaches 0.32-0.46 on the formulas. Version 1 is replicated. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "product units",
+    "log-domain layers",
+    "multiplicative neurons",
+    "negative results",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-23"
+}
