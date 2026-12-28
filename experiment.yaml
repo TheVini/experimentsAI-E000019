@@ -48,6 +48,8 @@ revision_of:
   experiment: E000019
   reason: Three of four formulas are favorable by construction, one split per task, and no gain on real data; seeds vary only
     the initialization.
+  verdict: replicated
+  verdict_detail: 6 of 6 primary verdicts agree
 pros:
 - 'Replicates v1: a log-domain first layer lowers nRMSE by 22-48% on four closed-form multiplicative tasks (ratios 0.52-0.78,
   Holm p <= 0.026)'
@@ -105,7 +107,7 @@ ers:
   conclusion:
     date: '2026-12-23'
     N: 1.0
-    E: 3.5
+    E: 3.0
     R: 3.0
     trl: 3
     A: 2.0
@@ -115,10 +117,12 @@ ers:
         regression (arXiv:2606.06861) and neural multiplication units (Madsen and Johansen 2020, arXiv:2001.05016) already
         study multiplicative inductive biases; the searches of 2026-12-23 (snippet-level) found no replication with new data
         per seed and independent tuning, absence not proven. This is also a revision of our own E000019.'
-      E: 10 seeds per arm and task, each on new data, 12 independent trials with 3 tuning seeds, two families of 6 comparisons
+      E: '10 seeds per arm and task, each on new data, 12 independent trials with 3 tuning seeds, two families of 6 comparisons
         with Holm and TOST. Four formula tasks show large effects (ratios 0.52-0.78, CIs below 1) and the verdicts match v1
         on 6 of 6 tasks, but the formulas are favourable to a product unit by construction, the two real datasets show no
-        gain, and the tasks are small regressions with one architecture.
+        gain, and the tasks are small regressions with one architecture. Re-scored on 2026-12-27 from 3.5 to 3.0: the justification
+        states that the formulas are favourable to a product unit and there is no benefit on generic tabular data, so the
+        evidence does not exceed the full-protocol level of 3.'
       R: Pinned uv.lock, committed code, plan pushed before the first run (commit 72b78f2), formulas generated from seeds,
         California Housing from scikit-learn, about 3.3 h on one consumer GPU shared with other jobs; not run from a clean
         clone, not bit-deterministic.
@@ -130,10 +134,11 @@ ers:
     search_queries:
     - product unit neural network log-domain multiplicative layer regression closed-form formulas versus MLP
     - neural arithmetic logic unit multiplication product units scientific regression benchmark
+    rescored_on: '2026-12-27'
   last_commit:
     date: '2026-12-23'
     N: 1.0
-    E: 3.5
+    E: 3.0
     R: 3.0
     trl: 3
     A: 2.0
@@ -143,10 +148,12 @@ ers:
         regression (arXiv:2606.06861) and neural multiplication units (Madsen and Johansen 2020, arXiv:2001.05016) already
         study multiplicative inductive biases; the searches of 2026-12-23 (snippet-level) found no replication with new data
         per seed and independent tuning, absence not proven. This is also a revision of our own E000019.'
-      E: 10 seeds per arm and task, each on new data, 12 independent trials with 3 tuning seeds, two families of 6 comparisons
+      E: '10 seeds per arm and task, each on new data, 12 independent trials with 3 tuning seeds, two families of 6 comparisons
         with Holm and TOST. Four formula tasks show large effects (ratios 0.52-0.78, CIs below 1) and the verdicts match v1
         on 6 of 6 tasks, but the formulas are favourable to a product unit by construction, the two real datasets show no
-        gain, and the tasks are small regressions with one architecture.
+        gain, and the tasks are small regressions with one architecture. Re-scored on 2026-12-27 from 3.5 to 3.0: the justification
+        states that the formulas are favourable to a product unit and there is no benefit on generic tabular data, so the
+        evidence does not exceed the full-protocol level of 3.'
       R: Pinned uv.lock, committed code, plan pushed before the first run (commit 72b78f2), formulas generated from seeds,
         California Housing from scikit-learn, about 3.3 h on one consumer GPU shared with other jobs; not run from a clean
         clone, not bit-deterministic.
@@ -158,3 +165,4 @@ ers:
     search_queries:
     - product unit neural network log-domain multiplicative layer regression closed-form formulas versus MLP
     - neural arithmetic logic unit multiplication product units scientific regression benchmark
+    rescored_on: '2026-12-27'

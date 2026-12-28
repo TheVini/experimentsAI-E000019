@@ -14,8 +14,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Conclusion | With independent tuning draws, three tuning seeds and new data for every final seed (six regression tasks, networks of about 4.5k parameters, full-batch AdamW, 1 500 steps), version 1 is replicated: 6 of 6 verdicts of the primary family agree. A log-domain first layer (`logmul`) lowers test nRMSE by 22-48% on the four closed-form multiplicative formulas (ratios 0.52-0.78), is equivalent to the MLP on California Housing (1.00) and is 35% worse on Diabetes (1.35); the mixed dense + log-domain layer (`logmix`) is stronger on the formulas (0.32-0.46) |
 | Concluded on | 2026-12-23 |
 | Fields that may benefit | neural network architecture, scientific regression |
-| Relevance at conclusion | 2.25 |
-| Relevance at last commit | 2.25 |
+| Relevance at conclusion | 2.13N 1 · E 3 · R 3 · T 1.25 · A 2 · C 2.5 |
+| Relevance at last commit | 2.13N 1 · E 3 · R 3 · T 1.25 · A 2 · C 2.5 |
 | DOI (Zenodo) | [10.5281/zenodo.25579586](https://doi.org/10.5281/zenodo.25579586) (all versions); v1.0.0: [10.5281/zenodo.25579587](https://doi.org/10.5281/zenodo.25579587) |
 | Hugging Face dataset | [Vigomba/experimentsAI-E000019](https://huggingface.co/datasets/Vigomba/experimentsAI-E000019) |
 <!-- END:index-row -->
@@ -26,7 +26,9 @@ Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/
 
 Browse all published experiments on the Hugging Face Space: [Vigomba/experimentsAI](https://huggingface.co/spaces/Vigomba/experimentsAI).
 
-Status: **concluded** · Concluded on: 2026-12-23 · ERS at conclusion: 2.25 · ERS at last commit: 2.25 · Total processing time: 03:17:01 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000019, whose results stay unchanged as version 1 · Plan pre-registered by commit `72b78f2` (pushed to `origin/exp/E000019-r2` before the first tuning or final run).
+> **ERS re-scored on 2026-12-27:** ERS at conclusion 2.25 to 2.13 (E 3.5 to 3.0). Results, code and data are unchanged; only the relevance score was revised after a review of identical score vectors (see section 5 and `experiment.yaml`, `rescored_on`). The six components (N novelty, E evidence, R reproducibility, T readiness, A applicability, C timeliness) are shown under each ERS in the tables.
+
+Status: **concluded** · Concluded on: 2026-12-23 · ERS at conclusion: 2.13 · ERS at last commit: 2.13 · Total processing time: 03:17:01 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000019, whose results stay unchanged as version 1 · Plan pre-registered by commit `72b78f2` (pushed to `origin/exp/E000019-r2` before the first tuning or final run).
 
 ## Why this revision exists
 
@@ -138,12 +140,12 @@ Secondary family, `logmix` (half dense, half log-domain) vs `mlp`:
 
 ## 5. Relevance score
 
-Both dates: 2026-12-23. ERS = **2.25** (N 1.0, E 3.5, R 3.0, TRL 3 -> T 1.25, A 2.0, C 2.5).
+Both dates: 2026-12-23. ERS = **2.13** (N 1.0, E 3.0, R 3.0, TRL 3 -> T 1.25, A 2.0, C 2.5). Re-scored on 2026-12-27 (was 2.25): E evidence 3.5 to 3.0.
 
 | Criterion | Score | Justification |
 |---|---|---|
 | N novelty | 1.0 | Product units and log-domain multiplicative layers are an active line: product-unit residual networks for scientific regression (arXiv:2606.06861) and neural multiplication units (Madsen and Johansen 2020, arXiv:2001.05016) already study multiplicative inductive biases; the searches of 2026-12-23 (snippet-level) found no replication with new data per seed and independent tuning, absence not proven. This is also a revision of our own E000019. |
-| E evidence | 3.5 | 10 seeds per arm and task, each on new data, 12 independent trials with 3 tuning seeds, two families of 6 comparisons with Holm and TOST. Four formula tasks show large effects (ratios 0.52-0.78, CIs below 1) and the verdicts match v1 on 6 of 6 tasks, but the formulas are favourable to a product unit by construction, the two real datasets show no gain, and the tasks are small regressions with one architecture. |
+| E evidence | 3.0 | 10 seeds per arm and task, each on new data, 12 independent trials with 3 tuning seeds, two families of 6 comparisons with Holm and TOST. Four formula tasks show large effects (ratios 0.52-0.78, CIs below 1) and the verdicts match v1 on 6 of 6 tasks, but the formulas are favourable to a product unit by construction, the two real datasets show no gain, and the tasks are small regressions with one architecture. Re-scored on 2026-12-27 from 3.5 to 3.0: the justification states that the formulas are favourable to a product unit and there is no benefit on generic tabular data, so the evidence does not exceed the full-protocol level of 3. |
 | R reproducibility | 3.0 | Pinned uv.lock, committed code, plan pushed before the first run (commit 72b78f2), formulas generated from seeds, California Housing from scikit-learn, about 3.3 h on one consumer GPU shared with other jobs; not run from a clean clone, not bit-deterministic. |
 | T readiness | TRL 3 (T = 1.25) | Experimental proof of concept. |
 | A applicability | 2.0 | Guidance limited to regression problems known to be multiplicative; no benefit on generic tabular data, and the layer is slower. |
@@ -155,20 +157,20 @@ Search queries: "product unit neural network log-domain multiplicative layer reg
 
 ### 5.1 ERS validation: WARN
 
-`tools/validate_ers.py` run on 2026-12-23: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
+`tools/validate_ers.py` run on 2026-12-27: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
 
 | Experiment | N | E | R | TRL | T | A | C | ERS (conclusion) |
 |---|---|---|---|---|---|---|---|---|
-| E000015 | 0.5 | 4.0 | 2.5 | 3 | 1.25 | 3.0 | 3.5 | 2.43 |
-| E000016 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.0 | 2.43 |
+| E000016 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 1.0 | 3.0 | 2.20 |
 | E000017 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 2.0 | 3.0 | 2.35 |
 | E000018 | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 2.0 | 2.5 | 2.25 |
+| E000018-r2 | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 1.5 | 2.5 | 2.18 |
 | E000019 | 1.0 | 3.5 | 2.5 | 3 | 1.25 | 2.5 | 2.0 | 2.20 |
-| **E000019-r2 (this)** | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 2.0 | 2.5 | 2.25 |
+| **E000019-r2 (this)** | 1.0 | 3.0 | 3.0 | 3 | 1.25 | 2.0 | 2.5 | 2.13 |
 
 - WARN: justification A does not mention direct usability or a practical gain/limit
-- WARN: T: justification text identical to E000015  [+4 more previous experiments]
-- WARN: same six-score vector as E000018: 1.0/3.5/3.0/3/2.0/2.5 (N/E/R/TRL/A/C)
+- WARN: T: justification text identical to E000016  [+3 more previous experiments]
+- WARN: T: justification text identical to E000018-r2
 
 <!-- END:ers-validation -->
 
